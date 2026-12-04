@@ -1,7 +1,7 @@
 /**
- * ADF (Automotive Data Format) Type Definitions
- * These types represent the standard ADF XML format used in automotive lead management.
- * See: https://www.adfxml.org/
+ * Auto-lead Data Format (ADF): XML for exchanging automotive customer inquiries.
+ * These types describe the subset handled by this importer and writer.
+ * See the ADF 1.0 specification: https://adfxml.info/adf_spec.pdf
  */
 export type ADFNamePart = "first" | "middle" | "last" | "full" | "surname";
 export type ADFNameType = "individual" | "business";
@@ -164,7 +164,7 @@ export interface ADFVendor {
     contact?: ADFContact;
 }
 /**
- * Represents a provider (sales person) in the ADF format
+ * Represents the service that originated or supplied the lead (not the receiving dealer)
  */
 export interface ADFProvider {
     id?: ADFIdentifier[];

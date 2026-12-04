@@ -1,7 +1,7 @@
 {
   "name": "@toma.com/adf-kit",
   "version": "0.1.0",
-  "description": "Read and write Automotive Data Format lead emails in TypeScript.",
+  "description": "Parse and generate Auto-lead Data Format (ADF) XML for dealership inquiries in TypeScript.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -22,6 +22,7 @@
   "files": [
     "bin",
     "dist",
+    "examples/vehicle-inquiry.xml",
     "README.md",
     "LICENSE"
   ],

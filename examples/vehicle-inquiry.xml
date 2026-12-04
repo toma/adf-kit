@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?adf version="1.0"?>
+<adf>
+  <prospect status="new">
+    <id source="Example Listings">L-0042</id>
+    <requestdate>2025-05-28T16:00:00Z</requestdate>
+    <vehicle interest="buy">
+      <year>2025</year><make>Example</make><model>Comet</model><stock>00017</stock>
+    </vehicle>
+    <customer>
+      <contact><name part="full">Sample Buyer</name><email>buyer@example.org</email></contact>
+      <comments>Is it still available?</comments>
+    </customer>
+    <vendor>
+      <vendorname>Example Motors</vendorname>
+      <contact><name part="full">Internet Sales</name></contact>
+    </vendor>
+    <provider>
+      <name part="full">Example Listings</name><service>Vehicle inquiry form</service>
+    </provider>
+  </prospect>
+</adf>

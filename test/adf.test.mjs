@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createADFEmail, parseADFEmail } from "@toma.com/adf-kit";
 const contact =
   '<customer><contact><name part="first">Example</name></contact></customer>';
@@ -70,6 +71,19 @@ test("typed parse → build → parse preserves identifying strings, parties, pr
     "A & B",
   );
 });
+test("documented inquiry keeps the originating provider distinct from the receiving vendor", () => {
+  const xml = readFileSync(
+    new URL("../examples/vehicle-inquiry.xml", import.meta.url),
+    "utf8",
+  );
+  const data = parsed(xml);
+  assert.equal(data.id[0].value, "L-0042");
+  assert.equal(data.vehicles[0].stock, "00017");
+  assert.equal(data.customer.comments, "Is it still available?");
+  assert.equal(data.vendor.vendorName, "Example Motors");
+  assert.equal(data.provider.name[0].value, "Example Listings");
+});
+
 test("serializer escapes XML metacharacters without altering rendered text", () => {
   const p = prospect();
   p.customer.comments = "Interest < 3% & options";
